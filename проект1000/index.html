@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Игровой центр</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h1>🎮 Игровой центр 
+
+<button id="sound-toggle" class="sound-toggle" onclick="toggleSound()" title="Вкл/выкл звук">🔊</button></h1>
+
+  <!-- Меню -->
+  <div class="menu" id="menu">
+    <button onclick="startGame('guess')">🔢 Угадай число</button>
+    <button onclick="startGame('tictactoe')">❌ Крестики-нолики</button>
+    <button onclick="startGame('hangman')">🔤 Виселица</button>
+    <button onclick="startGame('rps')">✊ Камень-нож-бумага</button>
+    <button onclick="startGame('snake')">🐍 Змейка</button>
+    <button onclick="startGame('chess')">♟️ Шахматы</button>
+    <button onclick="startGame('roulette')">🔫 Русская рулетка</button>
+    <button onclick="startGame('wordgame')">🔤 Слова из слова</button>
+    <button onclick="startGame('flappy')">🐦 Flappy Bird</button>
+    <button onclick="startGame('math')">🧮 Математика</button>
+    <button onclick="startGame('battleship')">🚢 Морской бой</button>
+    <button onclick="startGame('cities')">🏙️ Города</button>
+  </div>
+
+  <!-- Игра 1: Угадай число -->
+  <div class="game-area" id="game-guess">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="guess-info">Я загадал число от 1 до 100. Попробуй угадать!</div>
+    <div class="center">
+      <input type="number" id="guess-input" placeholder="Число" min="1" max="100">
+      <button class="btn" onclick="checkGuess()">Проверить</button>
+    </div>
+    <div class="info" id="guess-result" style="margin-top:15px; min-height: 24px;"></div>
+    <div class="center" style="margin-top:15px;">
+      <button class="btn" onclick="resetGuess()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <!-- Игра 2: Крестики-нолики -->
+  <div class="game-area" id="game-tictactoe">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="ttt-status">Ход игрока X</div>
+    <div class="board" id="ttt-board"></div>
+    <div class="center">
+      <button class="btn" onclick="resetTTT()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <!-- Игра 3: Виселица -->
+  <div class="game-area" id="game-hangman">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="hang-info">Ошибок: 0 / 6</div>
+    <div class="word" id="hang-word"></div>
+    <div class="letters" id="hang-letters"></div>
+    <div class="center" style="margin-top:15px;">
+      <button class="btn" onclick="resetHangman()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <!-- Игра 4: Камень-ножницы-бумага -->
+  <div class="game-area" id="game-rps">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="rps-score" id="rps-score">Счёт — Ты: 0 | Компьютер: 0 | Ничьи: 0</div>
+    <div class="rps-buttons">
+      <button onclick="playRPS('rock')" title="Камень">✊</button>
+      <button onclick="playRPS('scissors')" title="Ножницы">✌️</button>
+      <button onclick="playRPS('paper')" title="Бумага">✋</button>
+    </div>
+    <div class="rps-result" id="rps-result">Выбери свой ход!</div>
+    <div class="center">
+      <button class="btn" onclick="resetRPS()">🔄 Сбросить счёт</button>
+    </div>
+  </div>
+
+  <!-- Игра 5: Змейка -->
+  <div class="game-area" id="game-snake">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="snake-info">Счёт: 0 | Рекорд: 0</div>
+    <canvas id="snake-canvas" width="400" height="400"></canvas>
+    <div class="snake-controls">
+      <button class="empty"></button>
+      <button onclick="setSnakeDir('up')">▲</button>
+      <button class="empty"></button>
+      <button onclick="setSnakeDir('left')">◄</button>
+      <button onclick="toggleSnake()">⏯</button>
+      <button onclick="setSnakeDir('right')">►</button>
+      <button class="empty"></button>
+      <button onclick="setSnakeDir('down')">▼</button>
+      <button class="empty"></button>
+    </div>
+    <div class="center" style="margin-top:10px;">
+      <button class="btn" onclick="resetSnake()">🔄 Заново</button>
+    </div>
+    <div class="info" style="font-size:13px; margin-top:10px;">
+      Управление: стрелки клавиатуры, пробел — пауза
+    </div>
+  </div>
+
+  <!-- Игра 6: Шахматы -->
+  <div class="game-area" id="game-chess">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="chess-modes">
+      <button id="chess-mode-pvp" class="mode-btn active-mode" onclick="setChessMode('pvp')">👥 Вдвоём</button>
+      <button id="chess-mode-ai" class="mode-btn" onclick="setChessMode('ai')">🤖 Против ИИ</button>
+    </div>
+    <div id="chess-ai-options" style="display:none;">
+      <div class="chess-option-row">
+        <span>Сложность:</span>
+        <button class="difficulty-btn" onclick="setAIDifficulty(1)">Новичок</button>
+        <button class="difficulty-btn active-mode" onclick="setAIDifficulty(2)">Средний</button>
+        <button class="difficulty-btn" onclick="setAIDifficulty(3)">Сложный</button>
+      </div>
+      <div class="chess-option-row">
+        <span>Вы играете за:</span>
+        <button class="color-btn active-mode" data-color="white" onclick="setHumanColor('white')">⚪ Белые</button>
+        <button class="color-btn" data-color="black" onclick="setHumanColor('black')">⚫ Чёрные</button>
+      </div>
+    </div>
+    <div class="info" id="chess-status">Ход белых</div>
+    <div id="chess-board"></div>
+    <div class="center" style="margin-top:10px;">
+      <button class="btn" onclick="resetChess()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <!-- Игра 7: Русская рулетка -->
+  <div class="game-area" id="game-roulette">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+
+    <div class="roulette-modes">
+      <button id="roulette-mode-bot" class="mode-btn active-mode" onclick="setRouletteMode('bot')">🤖 Против бота</button>
+      <button id="roulette-mode-pvp" class="mode-btn" onclick="setRouletteMode('pvp')">👥 Вдвоём</button>
+    </div>
+
+    <div class="info" id="roulette-info">Выстрелов: 0 | Ты жив</div>
+    <div class="roulette-players" id="roulette-players"></div>
+    <div class="roulette-chamber" id="roulette-chamber"></div>
+    <div class="roulette-revolver">🔫</div>
+    <div class="info" id="roulette-result" style="min-height:60px; font-size:22px; margin-top:10px;"></div>
+    <div class="center">
+      <button class="btn" id="roulette-fire" onclick="fireRoulette()">🔫 Выстрелить</button>
+      <button class="btn" onclick="resetRoulette()">🔄 Заново</button>
+    </div>
+    <div class="info" style="font-size:13px; margin-top:15px; color:#ffaaaa;">
+      ⚠️ Игра на удачу. Реальной опасности нет — только для развлечения.
+    </div>
+  </div>
+
+  <!-- Игра 8: Слова из слова -->
+  <div class="game-area" id="game-wordgame">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="wordgame-info">Составь как можно больше слов</div>
+    <div class="wordgame-main-word" id="wordgame-main-word"></div>
+    <div class="wordgame-timer">⏱️ Время: <span id="wordgame-time">90</span> сек</div>
+    <div class="center">
+      <input type="text" id="wordgame-input" placeholder="Твоё слово" autocomplete="off">
+      <button class="btn" onclick="submitWord()">Добавить</button>
+    </div>
+    <div class="info" id="wordgame-score" style="margin-top:10px;">Очки: 0 | Слов найдено: 0</div>
+    <div class="wordgame-found" id="wordgame-found"></div>
+    <div class="center" style="margin-top:10px;">
+      <button class="btn" onclick="resetWordgame()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <!-- Игра 9: Flappy Bird -->
+  <div class="game-area" id="game-flappy">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="flappy-info">Счёт: 0 | Рекорд: 0</div>
+    <canvas id="flappy-canvas" width="400" height="500"></canvas>
+    <div class="center" style="margin-top:10px;">
+      <button class="btn" id="flappy-start" onclick="flappyJump()">⬆️ Прыжок / Старт</button>
+      <button class="btn" onclick="resetFlappy()">🔄 Заново</button>
+    </div>
+    <div class="info" style="font-size:13px; margin-top:10px;">
+      Пробел или клик по полю — прыжок
+    </div>
+  </div>
+
+  <!-- Игра 10: Математика -->
+  <div class="game-area" id="game-math">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="math-info">Реши пример! Счёт: 0 | Рекорд: 0</div>
+    <div class="math-example" id="math-example">2 + 2 = ?</div>
+    <div class="center">
+      <input type="number" id="math-input" placeholder="Ответ" autocomplete="off">
+      <button class="btn" onclick="submitMath()">Проверить</button>
+    </div>
+    <div class="info" id="math-result" style="margin-top:15px; min-height:30px;"></div>
+    <div class="center" style="margin-top:15px;">
+      <button class="btn" onclick="resetMath()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <!-- Игра 11: Морской бой -->
+  <div class="game-area" id="game-battleship">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="bs-info">Расставь свои корабли (клик по полю — поставить)</div>
+    <div class="bs-phase-buttons">
+      <button class="btn" id="bs-random" onclick="randomPlaceShips()">🎲 Расставить случайно</button>
+      <button class="btn" id="bs-start" onclick="startBattleship()" style="display:none;">⚔️ В бой!</button>
+    </div>
+    <div class="bs-boards">
+      <div>
+        <div class="info">Твоё поле</div>
+        <div class="bs-board" id="bs-player-board"></div>
+      </div>
+      <div>
+        <div class="info">Поле врага</div>
+        <div class="bs-board" id="bs-enemy-board"></div>
+      </div>
+    </div>
+    <div class="info" id="bs-status" style="margin-top:15px; min-height:30px;"></div>
+    <div class="center">
+      <button class="btn" onclick="resetBattleship()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <!-- Игра 12: Города -->
+  <div class="game-area" id="game-cities">
+    <button class="back-btn" onclick="backToMenu()">← Назад</button>
+    <div class="info" id="cities-info">Ты называешь город, компьютер отвечает</div>
+    <div class="cities-list" id="cities-list"></div>
+    <div class="center">
+      <input type="text" id="cities-input" placeholder="Название города" autocomplete="off">
+      <button class="btn" onclick="submitCity()">Ответить</button>
+    </div>
+    <div class="info" id="cities-result" style="min-height:30px; margin-top:10px;"></div>
+    <div class="center" style="margin-top:10px;">
+      <button class="btn" onclick="resetCities()">🔄 Заново</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

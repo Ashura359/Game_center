@@ -1,0 +1,609 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+}
+
+.container {
+  background: rgba(0,0,0,0.4);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 750px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+h1 { text-align: center; margin-bottom: 20px; }
+
+/* ============ МЕНЮ ============ */
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 500px) {
+  .menu { grid-template-columns: 1fr; }
+}
+
+.menu button {
+  padding: 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(102,126,234,0.6);
+}
+
+/* ============ ОБЩИЕ ============ */
+.game-area { display: none; }
+.game-area.active { display: block; }
+
+.back-btn {
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  background: #ff6b6b;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.back-btn:hover { background: #ee5253; }
+
+.info {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #48dbfb;
+  color: #222;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.btn:hover { background: #0abde3; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.center { text-align: center; }
+
+/* ============ УГАДАЙ ЧИСЛО ============ */
+input[type="number"] {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  width: 150px;
+  text-align: center;
+}
+
+/* ============ КРЕСТИКИ-НОЛИКИ ============ */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 90px);
+  grid-template-rows: repeat(3, 90px);
+  gap: 6px;
+  justify-content: center;
+  margin: 15px auto;
+}
+
+.cell {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cell:hover { background: rgba(255,255,255,0.2); }
+.cell.x { color: #48dbfb; }
+.cell.o { color: #feca57; }
+
+/* ============ ВИСЕЛИЦА ============ */
+.word {
+  font-size: 32px;
+  letter-spacing: 8px;
+  text-align: center;
+  margin: 15px 0;
+  font-family: monospace;
+}
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.letters button {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background: #667eea;
+  color: #fff;
+  cursor: pointer;
+}
+
+.letters button:disabled { background: #444; cursor: default; }
+.letters button.correct { background: #26de81; }
+.letters button.wrong { background: #fc5c65; }
+
+/* ============ ЗМЕЙКА ============ */
+#snake-canvas {
+  display: block;
+  margin: 15px auto;
+  background: #111;
+  border-radius: 10px;
+  border: 3px solid #667eea;
+}
+
+.snake-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  gap: 6px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.snake-controls button {
+  width: 60px;
+  height: 60px;
+  font-size: 22px;
+  border: none;
+  border-radius: 10px;
+  background: #667eea;
+  color: #fff;
+  cursor: pointer;
+}
+
+.snake-controls button:hover { background: #764ba2; }
+.snake-controls .empty { visibility: hidden; }
+
+/* ============ КАМЕНЬ-НОЖНИЦЫ-БУМАГА ============ */
+.rps-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.rps-buttons button {
+  width: 90px;
+  height: 90px;
+  font-size: 44px;
+  border: none;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.rps-buttons button:hover {
+  transform: scale(1.1);
+  background: rgba(255,255,255,0.2);
+}
+
+.rps-result {
+  text-align: center;
+  font-size: 22px;
+  margin: 15px 0;
+  min-height: 60px;
+  line-height: 1.5;
+}
+
+.rps-score {
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #feca57;
+}
+
+/* ============ ШАХМАТЫ ============ */
+#chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 50px);
+  grid-template-rows: repeat(8, 50px);
+  justify-content: center;
+  margin: 15px auto;
+  border: 3px solid #667eea;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+@media (max-width: 500px) {
+  #chess-board {
+    grid-template-columns: repeat(8, 38px);
+    grid-template-rows: repeat(8, 38px);
+  }
+}
+
+.chess-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 34px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+@media (max-width: 500px) {
+  .chess-cell { font-size: 26px; }
+}
+
+.chess-cell.light { background: #f0d9b5; }
+.chess-cell.dark  { background: #b58863; }
+.chess-cell.selected { box-shadow: inset 0 0 0 3px #48dbfb; }
+
+.chess-cell.possible::after {
+  content: '';
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  background: rgba(72,219,251,0.6);
+  border-radius: 50%;
+}
+
+.chess-cell.capture::after {
+  content: '';
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border: 4px solid rgba(72,219,251,0.7);
+  border-radius: 50%;
+}
+
+.chess-piece {
+  pointer-events: none;
+}
+
+.chess-piece.white {
+  color: #fdfcfcd0;
+  -webkit-text-stroke: 1.5px #00000038;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.chess-piece.black {
+  color: #111;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Шахматы — режимы и настройки */
+.chess-modes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.mode-btn, .difficulty-btn, .color-btn {
+  padding: 8px 16px;
+  border: 2px solid #667eea;
+  background: transparent;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.mode-btn:hover, .difficulty-btn:hover, .color-btn:hover {
+  background: rgba(102,126,234,0.3);
+}
+
+.mode-btn.active-mode,
+.difficulty-btn.active-mode,
+.color-btn.active-mode {
+  background: #667eea;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(102,126,234,0.6);
+}
+
+#chess-ai-options {
+  text-align: center;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+
+.chess-option-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin: 6px 0;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+/* ============ РУССКАЯ РУЛЕТКА ============ */
+.roulette-modes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.roulette-players {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.roulette-player {
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid transparent;
+  text-align: center;
+  min-width: 130px;
+  transition: all 0.3s;
+}
+
+.roulette-player.active {
+  border-color: #48dbfb;
+  background: rgba(72,219,251,0.15);
+  box-shadow: 0 0 15px rgba(72,219,251,0.4);
+}
+
+.roulette-player.dead {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.roulette-player .player-name {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.roulette-player .player-status {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.roulette-chamber {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.chamber-cell {
+  width: 40px;
+  height: 60px;
+  border-radius: 20px;
+  background: #444;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  transition: background 0.4s, transform 0.3s;
+}
+
+.chamber-cell.hit {
+  background: #fc5c65;
+  transform: scale(1.15);
+  box-shadow: 0 0 20px #fc5c65;
+}
+
+.chamber-cell.safe {
+  background: #26de81;
+}
+
+.roulette-revolver {
+  text-align: center;
+  font-size: 80px;
+  margin: 10px 0;
+  animation: idle 2s infinite alternate;
+}
+
+@keyframes idle {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(10deg); }
+}
+
+/* ============ СЛОВА ИЗ СЛОВА ============ */
+.wordgame-main-word {
+  font-size: 42px;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 8px;
+  margin: 20px 0;
+  color: #feca57;
+  text-shadow: 0 0 20px rgba(254,202,87,0.5);
+}
+
+.wordgame-timer {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #48dbfb;
+}
+
+#wordgame-input {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  width: 220px;
+  text-align: center;
+}
+
+.wordgame-found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 15px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.wordgame-found span {
+  padding: 6px 14px;
+  background: rgba(38,222,129,0.2);
+  border: 1px solid #26de81;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* ============ FLAPPY BIRD ============ */
+#flappy-canvas {
+  display: block;
+  margin: 15px auto;
+  background: linear-gradient(to bottom, #70c5ce, #a8e6cf);
+  border-radius: 10px;
+  border: 3px solid #667eea;
+  cursor: pointer;
+}
+
+/* ============ МАТЕМАТИКА ============ */
+.math-example {
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+  margin: 30px 0;
+  color: #feca57;
+}
+
+#math-input {
+  padding: 12px;
+  font-size: 20px;
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  width: 160px;
+  text-align: center;
+}
+
+/* ============ МОРСКОЙ БОЙ ============ */
+.bs-phase-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.bs-boards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.bs-board {
+  display: grid;
+  grid-template-columns: repeat(10, 32px);
+  grid-template-rows: repeat(10, 32px);
+  border: 2px solid #667eea;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .bs-board {
+    grid-template-columns: repeat(10, 26px);
+    grid-template-rows: repeat(10, 26px);
+  }
+}
+
+.bs-cell {
+  border: 1px solid rgba(102,126,234,0.3);
+  background: rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bs-cell:hover { background: rgba(102,126,234,0.4); }
+.bs-cell.ship { background: #48dbfb; }
+.bs-cell.hit { background: #fc5c65; }
+.bs-cell.miss { background: rgba(255,255,255,0.3); }
+.bs-cell.sunk { background: #8b0000; }
+.bs-cell.shot { cursor: default; }
+
+/* ============ ГОРОДА ============ */
+.cities-list {
+  max-height: 250px;
+  overflow-y: auto;
+  margin: 15px 0;
+  padding: 10px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  min-height: 100px;
+}
+
+.cities-item {
+  padding: 6px 12px;
+  margin: 4px 0;
+  border-radius: 6px;
+  background: rgba(102,126,234,0.2);
+}
+
+.cities-item.computer {
+  background: rgba(252,92,101,0.2);
+  text-align: right;
+}
+
+#cities-input {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  width: 220px;
+  text-align: center;
+}
+
+.sound-toggle {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid #667eea;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 10px;
+  transition: all 0.2s;
+}
+
+.sound-toggle:hover {
+  background: rgba(102,126,234,0.3);
+  transform: scale(1.1);
+}
+
+.sound-toggle.muted {
+  border-color: #666;
+  opacity: 0.5;
+}
